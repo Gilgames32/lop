@@ -52,7 +52,8 @@ class BskyPost(Post):
                 embed_media = embed_data["video"]
                 ext = embed_media["mimeType"].split("/")[-1]
                 self._media.append(f"https://bsky.social/xrpc/com.atproto.sync.getBlob?did={udid}&cid={embed_media['ref']['$link']}&.{ext}")
-                self._thumbnail = post_data["thread"]["post"]["embed"]["thumbnail"]
+                post_embed = post_data["thread"]["post"]["embed"]
+                self._thumbnail = post_embed.get("thumbnail", post_embed.get("media", {}).get("thumbnail", None))
                 self._type = PostType.VIDEO
             
             elif embed_data.get("images", None):

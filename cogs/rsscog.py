@@ -34,7 +34,7 @@ class RSSCog(commands.GroupCog, group_name="rss"):
                 if not feed:
                     continue
                 feed.fetch_new_entries(after, before)
-                posts = reversed(feed.get_posts())
+                posts = feed.get_posts()
                 
                 # post to channels
                 for post in posts:
