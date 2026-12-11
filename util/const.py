@@ -25,6 +25,7 @@ def loadconf():
     conf = loadjson(CONFPATH)
 
 def saveconf():
+    global conf
     savejson(CONFPATH, conf)
 
 
