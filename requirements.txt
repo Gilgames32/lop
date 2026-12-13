@@ -3,4 +3,5 @@ python-dotenv
 asyncpraw
 pysaucenao
 feedparser
-selenium
+browser_cookie3
+curl_cffi
